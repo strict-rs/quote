@@ -1,14 +1,14 @@
 [package]
 name = "quote"
-version = "1.0.47"
-authors = ["David Tolnay <dtolnay@gmail.com>"]
+version = { workspace = true }
+authors = { workspace = true }
 autobenches = false
 categories = ["development-tools::procedural-macro-helpers"]
 description = "Quasi-quoting macro quote!(...)"
 documentation = "https://docs.rs/quote/"
 edition = "2021"
 keywords = ["macros", "syn"]
-license = "MIT OR Apache-2.0"
+license = { workspace = true }
 repository = "https://github.com/dtolnay/quote"
 rust-version = "1.71"
 
@@ -16,8 +16,8 @@ rust-version = "1.71"
 proc-macro2 = { version = "1.0.80", default-features = false }
 
 [dev-dependencies]
-rustversion = "1.0"
-trybuild = { version = "1.0.125", features = ["diff"] }
+rustversion = { workspace = true }
+trybuild = { workspace = true }
 
 [features]
 default = ["proc-macro"]
@@ -26,7 +26,7 @@ default = ["proc-macro"]
 proc-macro = ["proc-macro2/proc-macro"]
 
 [workspace]
-members = ["benches"]
+members = ["./","benches"]
 
 [package.metadata.docs.rs]
 targets = ["x86_64-unknown-linux-gnu"]
@@ -37,3 +37,14 @@ rustdoc-args = [
     "--extern-html-root-url=alloc=https://doc.rust-lang.org",
     "--extern-html-root-url=std=https://doc.rust-lang.org",
 ]
+[workspace.package]
+repository = "https://github.com/strict-rs/quote"
+authors = ["David Tolnay <dtolnay@gmail.com>"]
+license = "MIT OR Apache-2.0"
+version = "1.0.47"
+
+[workspace.dependencies]
+quote = { path = "./" }
+rustversion = "1.0"
+termcolor = "1.1"
+trybuild = { version = "1.0.125", features = ["diff"] }
