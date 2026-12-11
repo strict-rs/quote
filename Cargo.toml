@@ -6,14 +6,14 @@ autobenches = false
 categories = ["development-tools::procedural-macro-helpers"]
 description = "Quasi-quoting macro quote!(...)"
 documentation = "https://docs.rs/quote/"
-edition = "2021"
+edition = { workspace = true }
 keywords = ["macros", "syn"]
 license = { workspace = true }
 repository = "https://github.com/dtolnay/quote"
-rust-version = "1.71"
+rust-version = { workspace = true }
 
 [dependencies]
-proc-macro2 = { version = "1.0.80", default-features = false }
+proc-macro2 = { version = "1.0.107", default-features = false }
 
 [dev-dependencies]
 rustversion = { workspace = true }
@@ -27,6 +27,7 @@ proc-macro = ["proc-macro2/proc-macro"]
 
 [workspace]
 members = ["./","benches"]
+resolver = "3"
 
 [package.metadata.docs.rs]
 targets = ["x86_64-unknown-linux-gnu"]
@@ -42,9 +43,15 @@ repository = "https://github.com/strict-rs/quote"
 authors = ["David Tolnay <dtolnay@gmail.com>"]
 license = "MIT OR Apache-2.0"
 version = "1.0.47"
+edition = "2024"
+rust-version = "1.100"
 
 [workspace.dependencies]
-quote = { path = "./" }
+quote = { path = "." , version = "1.0.47" }
 rustversion = "1.0"
-termcolor = "1.1"
-trybuild = { version = "1.0.125", features = ["diff"] }
+termcolor = "1.4"
+trybuild = { version = "1.0.127", features = ["diff"] }
+
+[patch."https://github.com/strict-rs/quote"]
+quote = { path = "." }
+quote-benchmark = { path = "benches" }
