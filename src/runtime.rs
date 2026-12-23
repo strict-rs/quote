@@ -211,8 +211,8 @@ pub fn get_span<T>(span: T) -> GetSpan<T> {
 
 mod get_span {
     use core::ops::Deref;
-    use proc_macro2::extra::DelimSpan;
     use proc_macro2::Span;
+    use proc_macro2::extra::DelimSpan;
 
     pub struct GetSpan<T>(pub(crate) GetSpanInner<T>);
 

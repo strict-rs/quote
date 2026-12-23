@@ -16,6 +16,6 @@ name = "quote-benchmark"
 path = "main.rs"
 
 [dependencies]
-proc-macro2 = "1.0"
+proc-macro2 = { workspace = true, default-features = true }
 quote = { workspace = true }
 termcolor = { workspace = true }

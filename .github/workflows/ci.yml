@@ -10,6 +10,8 @@ permissions:
   contents: read
 
 env:
+  CARGO_REGISTRY_GLOBAL_CREDENTIAL_PROVIDERS: cargo:token
+  CARGO_REGISTRIES_CARGO_UPGRADE_TOKEN: ${{ secrets.CARGO_REGISTRIES_CARGO_UPGRADE_TOKEN }}
   RUSTFLAGS: -Dwarnings
 
 jobs:
@@ -24,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        rust: [nightly, stable, beta, 1.88.0, 1.71.0]
+        rust: [nightly, stable, beta, 1.100.0]
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -37,7 +39,6 @@ jobs:
         if: matrix.rust == 'nightly'
       - run: cargo check
       - run: cargo test
-        if: matrix.rust != '1.71.0'
       - run: cargo run --manifest-path benches/Cargo.toml
       - uses: actions/upload-artifact@v7
         if: matrix.rust == 'nightly' && always()

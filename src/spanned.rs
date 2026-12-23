@@ -39,8 +39,8 @@ fn join_spans(tokens: TokenStream) -> Span {
 
 mod private {
     use crate::ToTokens;
-    use proc_macro2::extra::DelimSpan;
     use proc_macro2::Span;
+    use proc_macro2::extra::DelimSpan;
 
     pub trait Sealed {}
     impl Sealed for Span {}

@@ -8,15 +8,17 @@ This example adds `just x release-notes -- --since <REF>` without changing the `
 
 ## Add the parser dependency
 
-The root `[workspace.dependencies]` declares `template-stask`. Declare `bpaf`, `thiserror` and `template-core` there as well, then add all four to the `stask` dependencies. `bpaf` builds the parser, `template-core` renders the handler's output, and `thiserror` derives the typed registration errors.
+Extend `[dependencies]` in the independent `stask/Cargo.toml`. Keep `publish = false`. If the tests already use `template-core`, move its declaration from `[dev-dependencies]` when the handler needs it at runtime. Match the `bpaf` and `template-core` sources used by `template-stask` so the parser and handler share types. Check each provider on its declared index before refreshing `stask/Cargo.lock`. The runner prefers strict packages at every product stage. During initial publication, a compatible upgrade provider can supply a package that has no strict release yet.
 
 ```toml
 [dependencies]
-bpaf.workspace = true
-thiserror.workspace = true
-template-core.workspace = true
-template-stask.workspace = true
+bpaf = { version = "0.10.1", registry = "cargo-strict", default-features = false }
+template-core = { version = "0.17.1", registry = "cargo-strict" }
+template-stask = { version = "0.17.1", registry = "cargo-strict" }
+thiserror = { version = "2.1.2", registry = "cargo-upgrade" }
 ```
+
+Keep the upgrade runtime with its exact upgrade derive. Once the strict runtime and a compatible derive are available, select `cargo-strict` for the runtime and let its `~2.1.2` requirement select the derive. Redirect incoming requests for the runtime, remove any same-index redirects, and refresh the runner lock.
 
 ## Register the command
 
@@ -81,7 +83,7 @@ pub fn commands() -> Result<ExtensionCommandSet, RegistrationError> {
   .map_err(|error| RegistrationError::Parser(Box::new(error)))?;
 
   template_stask::registry(
-    "rust-template extensions",
+    "quote extensions",
     vec![release_notes],
     |command, context| match command {
       ProjectCommand::ReleaseNotes(ReleaseNotes {
