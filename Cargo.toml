@@ -56,7 +56,7 @@ termcolor = "1.4"
 trybuild = { version = "1.0.128", features = ["diff"] }
 
 [patch.crates-io]
-proc-macro2 = { version = "1.0.111", registry = "cargo-upgrade" }
+proc-macro2 = { version = "1.0.112", registry = "cargo-upgrade" }
 quote = { path = "." }
 syn = { version = "3.0.13", registry = "cargo-upgrade" }
 
